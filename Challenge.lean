@@ -1,7 +1,6 @@
 module
 
 public import Mathlib
-public import FixedOrderFactor.Defs
 
 @[expose] public section
 
@@ -10,14 +9,32 @@ public import FixedOrderFactor.Defs
 
 This file is the statement surface for Lean's comparator. It restates the definitions of `MixedMeanSquare/Defs.lean` and
 states each result with `sorry`; `Solution.lean` proves every statement with the same name and type, using the development
-in `MixedMeanSquare/`. `FixedOrderFactor` supplies `zetaN` (the zeta function with finitely many Euler factors removed)
-and the prime `two`. The L-values in `mixedMean` are Mathlib's: `DirichletCharacter.LFunction` and `ZMod.LFunction`,
+in `MixedMeanSquare/`. The definitions `PrimeTo`, `zetaN` (the zeta function with finitely many Euler factors removed)
+and `two` of the dependency FixedOrderFactor are restated verbatim in its namespace, so that this file imports only
+Mathlib; Comparator checks them against FixedOrderFactor's own definitions, bodies included. The L-values in `mixedMean` are Mathlib's: `DirichletCharacter.LFunction` and `ZMod.LFunction`,
 the analytic continuations, evaluated at `s = 1`.
 -/
 
 open Real
 
 noncomputable section
+
+namespace FixedOrderFactor
+
+/-- `n` is divisible by no prime of `N`. -/
+def PrimeTo (N : Finset Nat.Primes) (n : ℕ) : Prop := ∀ q ∈ N, ¬ (q : ℕ) ∣ n
+
+instance instDecidablePrimeTo (N : Finset Nat.Primes) : DecidablePred (PrimeTo N) :=
+  fun n => inferInstanceAs (Decidable (∀ q ∈ N, ¬ (q : ℕ) ∣ n))
+
+/-- `ζ(s)` with the Euler factors at the primes of `N` removed, as a series over `n ≥ 1`. -/
+def zetaN (N : Finset Nat.Primes) (s : ℕ) : ℝ :=
+  ∑' n : ℕ, if 0 < n ∧ PrimeTo N n then 1 / (n : ℝ) ^ s else 0
+
+/-- The prime `2` as an element of `Nat.Primes`. -/
+def two : Nat.Primes := ⟨2, Nat.prime_two⟩
+
+end FixedOrderFactor
 
 namespace MixedMeanSquare
 
