@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Challenge",
+  "challenge_module": "MixedMeanSquare.Challenge",
   "solution_module": "Solution",
   "theorem_names": [
     "MixedMeanSquare.local_hasSum",
@@ -15,7 +15,15 @@
     "MixedMeanSquare.Ck_two",
     "MixedMeanSquare.sum_odd_char",
     "MixedMeanSquare.sum_odd_char_small",
-    "MixedMeanSquare.tendsto_mixedMean"
+    "MixedMeanSquare.tendsto_mixedMean",
+    "MixedMeanSquare.hasSum_coprime",
+    "MixedMeanSquare.finite_model",
+    "MixedMeanSquare.hasSum_dTerm",
+    "MixedMeanSquare.tendsto_Dk",
+    "MixedMeanSquare.norm_LFunction_one_sub_le",
+    "MixedMeanSquare.sum_norm_sq_le",
+    "MixedMeanSquare.powCount_le",
+    "MixedMeanSquare.mean_bound"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -116,9 +116,6 @@ lemma normsq_mul_normsq (k Y : ℕ) (χ : DirichletCharacter ℂ p) :
   have h4 : (n₄ : ℂ) ≠ 0 := by have := (mem_Icc.1 hn₄).1; exact_mod_cast (by omega : n₄ ≠ 0)
   field_simp
 
-/-- The odd characters modulo `p`. -/
-def oddChars (p : ℕ) : Finset (DirichletCharacter ℂ p) := univ.filter (fun χ : DirichletCharacter ℂ p => χ (-1) = -1)
-
 lemma prod_le_pow {Y k a b : ℕ} (ha : a ∈ Icc 1 Y) (hb : b ∈ Icc 1 Y) : a * b ^ k ≤ Y ^ (k + 1) := by
   rw [pow_succ, mul_comm (Y ^ k)]
   exact Nat.mul_le_mul (mem_Icc.1 ha).2 (Nat.pow_le_pow_left (mem_Icc.1 hb).2 k)

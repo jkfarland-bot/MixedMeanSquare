@@ -66,12 +66,16 @@ def psi (k : ℕ) {p : ℕ} (χ : DirichletCharacter ℂ p) (x : ZMod (4 * p)) :
   star (χ (ZMod.castHom (dvd_mul_left p 4) (ZMod p) x)) ^ k *
     (chi4 (ZMod.castHom (dvd_mul_right 4 p) (ZMod 4) x).val : ℂ)
 
+/-- The odd characters modulo `p`. -/
+def oddChars (p : ℕ) : Finset (DirichletCharacter ℂ p) :=
+  Finset.univ.filter (fun χ : DirichletCharacter ℂ p => χ (-1) = -1)
+
 /-- The mixed mean square `M_k(p) = (2/(p-1)) ∑_{χ odd} |L(1, χ) L(1, ψ_χ)|²` over the odd characters modulo a
 prime `p`. -/
 def mixedMean (k : ℕ) (p : Nat.Primes) : ℝ :=
   haveI : NeZero (p : ℕ) := ⟨p.2.ne_zero⟩
   haveI : NeZero (4 * (p : ℕ)) := ⟨mul_ne_zero four_ne_zero p.2.ne_zero⟩
-  2 / ((p : ℝ) - 1) * ∑ χ ∈ Finset.univ.filter (fun χ : DirichletCharacter ℂ p => χ (-1) = -1),
+  2 / ((p : ℝ) - 1) * ∑ χ ∈ oddChars p,
     ‖DirichletCharacter.LFunction χ 1 * ZMod.LFunction (psi k χ) 1‖ ^ 2
 
 
@@ -160,9 +164,6 @@ noncomputable def harm (X : ℕ) : ℝ := ∑ n ∈ Icc 1 X, (1 / (n : ℝ))
 
 /-- The partial sum `P_Y(f) = ∑_{n=1}^{Y} f(n)/n`. -/
 def partialSum (f : ℕ → ℂ) (Y : ℕ) : ℂ := ∑ n ∈ Icc 1 Y, f n / n
-
-/-- The odd characters modulo `p`. -/
-def oddChars (p : ℕ) : Finset (DirichletCharacter ℂ p) := univ.filter (fun χ : DirichletCharacter ℂ p => χ (-1) = -1)
 
 /-- **Theorem 1.2(1)**, the coprime-pair sum: `∑_{(u,v)=1} χ₋₄(u) χ₋₄(v) (uv)^{-s} = L(s, χ₋₄)² / ζ_odd(2s)`; at
 `s = k + 1` the right side is `R_k`. -/

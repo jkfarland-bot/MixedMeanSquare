@@ -55,12 +55,16 @@ def psi (k : ℕ) {p : ℕ} (χ : DirichletCharacter ℂ p) (x : ZMod (4 * p)) :
   star (χ (ZMod.castHom (dvd_mul_left p 4) (ZMod p) x)) ^ k *
     (chi4 (ZMod.castHom (dvd_mul_right 4 p) (ZMod 4) x).val : ℂ)
 
+/-- The odd characters modulo `p`. -/
+def oddChars (p : ℕ) : Finset (DirichletCharacter ℂ p) :=
+  Finset.univ.filter (fun χ : DirichletCharacter ℂ p => χ (-1) = -1)
+
 /-- The mixed mean square `M_k(p) = (2/(p-1)) ∑_{χ odd} |L(1, χ) L(1, ψ_χ)|²` over the odd characters modulo a
 prime `p`. -/
 def mixedMean (k : ℕ) (p : Nat.Primes) : ℝ :=
   haveI : NeZero (p : ℕ) := ⟨p.2.ne_zero⟩
   haveI : NeZero (4 * (p : ℕ)) := ⟨mul_ne_zero four_ne_zero p.2.ne_zero⟩
-  2 / ((p : ℝ) - 1) * ∑ χ ∈ Finset.univ.filter (fun χ : DirichletCharacter ℂ p => χ (-1) = -1),
+  2 / ((p : ℝ) - 1) * ∑ χ ∈ oddChars p,
     ‖DirichletCharacter.LFunction χ 1 * ZMod.LFunction (psi k χ) 1‖ ^ 2
 
 end MixedMeanSquare
