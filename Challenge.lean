@@ -11,7 +11,8 @@ public import FixedOrderFactor.Defs
 This file is the statement surface for Lean's comparator. It restates the definitions of `MixedMeanSquare/Defs.lean` and
 states each result with `sorry`; `Solution.lean` proves every statement with the same name and type, using the development
 in `MixedMeanSquare/`. `FixedOrderFactor` supplies `zetaN` (the zeta function with finitely many Euler factors removed)
-and the prime `two`.
+and the prime `two`. The L-values in `mixedMean` are Mathlib's: `DirichletCharacter.LFunction` and `ZMod.LFunction`,
+the analytic continuations, evaluated at `s = 1`.
 -/
 
 open Real
@@ -42,6 +43,19 @@ def localFactor (k : ℕ) (x ε : ℝ) : ℝ := ((1 - x ^ 2)⁻¹) ^ 2 * ((1 + �
 def survivalTerm (k : ℕ) (x ε : ℝ) (v : ℕ × ℕ × ℕ × ℕ) : ℝ :=
   if v.1 + k * v.2.2.2 = v.2.1 + k * v.2.2.1 then ε ^ (v.2.2.1 + v.2.2.2) * x ^ (v.1 + v.2.1 + v.2.2.1 + v.2.2.2)
   else 0
+
+/-- `ψ_χ(x) = conj(χ(x))^k χ₋₄(x)` for `x` modulo `4p`. -/
+def psi (k : ℕ) {p : ℕ} (χ : DirichletCharacter ℂ p) (x : ZMod (4 * p)) : ℂ :=
+  star (χ (ZMod.castHom (dvd_mul_left p 4) (ZMod p) x)) ^ k *
+    (chi4 (ZMod.castHom (dvd_mul_right 4 p) (ZMod 4) x).val : ℂ)
+
+/-- The mixed mean square `M_k(p) = (2/(p-1)) ∑_{χ odd} |L(1, χ) L(1, ψ_χ)|²` over the odd characters modulo a
+prime `p`. -/
+def mixedMean (k : ℕ) (p : Nat.Primes) : ℝ :=
+  haveI : NeZero (p : ℕ) := ⟨p.2.ne_zero⟩
+  haveI : NeZero (4 * (p : ℕ)) := ⟨mul_ne_zero four_ne_zero p.2.ne_zero⟩
+  2 / ((p : ℝ) - 1) * ∑ χ ∈ Finset.univ.filter (fun χ : DirichletCharacter ℂ p => χ (-1) = -1),
+    ‖DirichletCharacter.LFunction χ 1 * ZMod.LFunction (psi k χ) 1‖ ^ 2
 
 
 theorem local_hasSum (k : ℕ) {x ε : ℝ} (hx : |x| < 1) (hε : ε = 1 ∨ ε = -1) :
@@ -91,6 +105,14 @@ theorem sum_odd_char_small {p : ℕ} [hp : Fact p.Prime] {a b : ℕ} (ha : 1 ≤
     (hb' : 2 * b < p) :
     2 * ∑ χ ∈ Finset.univ.filter (fun χ : DirichletCharacter ℂ p => χ (-1) = -1), χ (a : ZMod p)⁻¹ * χ b
       = if a = b then (p - 1 : ℂ) else 0 := by
+  sorry
+
+/-- **Theorem 1.1.** For every `k ≥ 1`, the mixed mean square
+`M_k(p) = (2/(p-1)) ∑_{χ odd} |L(1, χ) L(1, χ̄^k χ₋₄)|²` tends to
+`C_k = (4/3) ζ_odd(2)² L(k+1, χ₋₄)² / ζ_odd(2k+2) = (π⁴/48) L(k+1, χ₋₄)² / ((1 - 2^{-2k-2}) ζ(2k+2))`
+as `p → ∞` over the primes. -/
+theorem tendsto_mixedMean {k : ℕ} (hk : 1 ≤ k) :
+    Filter.Tendsto (mixedMean k) (Filter.comap (fun q : Nat.Primes => (q : ℕ)) Filter.atTop) (nhds (Ck k)) := by
   sorry
 
 end MixedMeanSquare

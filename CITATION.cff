@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "MixedMeanSquare: a Lean 4 formalization of the local factors and constants of a mixed mean square of L(1, χ)"
+title: "MixedMeanSquare: a Lean 4 formalization of a mixed mean square of L(1, χ) and its limit"
 authors:
   - family-names: Farland
     given-names: Joseph S.

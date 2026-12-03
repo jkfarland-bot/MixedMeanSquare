@@ -16,6 +16,9 @@ public import FixedOrderFactor.Defs
   with `x = 1/l` and `ε = χ₋₄(l)`.
 * `survivalTerm k x ε (a, b, c, d) = ε^{c+d} x^{a+b+c+d}` if `a + k d = b + k c`, and `0` otherwise: the terms of
   `|1 - z x|⁻² |1 - ε z̄^k x|⁻² = ∑ x^{a+b} z^{a-b} ∑ (εx)^{c+d} z̄^{k(c-d)}` that survive averaging over `|z| = 1`.
+* `psi k χ`, for a Dirichlet character `χ` modulo `p`: the function `ψ_χ = χ̄^k χ₋₄` on `ZMod (4p)`.
+* `mixedMean k p = (2/(p-1)) ∑_{χ odd} |L(1, χ) L(1, ψ_χ)|²` for a prime `p`, with Mathlib's L-functions
+  (`DirichletCharacter.LFunction` and `ZMod.LFunction`, the analytic continuations, evaluated at `s = 1`).
 -/
 
 open Real
@@ -46,5 +49,18 @@ def localFactor (k : ℕ) (x ε : ℝ) : ℝ := ((1 - x ^ 2)⁻¹) ^ 2 * ((1 + �
 def survivalTerm (k : ℕ) (x ε : ℝ) (v : ℕ × ℕ × ℕ × ℕ) : ℝ :=
   if v.1 + k * v.2.2.2 = v.2.1 + k * v.2.2.1 then ε ^ (v.2.2.1 + v.2.2.2) * x ^ (v.1 + v.2.1 + v.2.2.1 + v.2.2.2)
   else 0
+
+/-- `ψ_χ(x) = conj(χ(x))^k χ₋₄(x)` for `x` modulo `4p`. -/
+def psi (k : ℕ) {p : ℕ} (χ : DirichletCharacter ℂ p) (x : ZMod (4 * p)) : ℂ :=
+  star (χ (ZMod.castHom (dvd_mul_left p 4) (ZMod p) x)) ^ k *
+    (chi4 (ZMod.castHom (dvd_mul_right 4 p) (ZMod 4) x).val : ℂ)
+
+/-- The mixed mean square `M_k(p) = (2/(p-1)) ∑_{χ odd} |L(1, χ) L(1, ψ_χ)|²` over the odd characters modulo a
+prime `p`. -/
+def mixedMean (k : ℕ) (p : Nat.Primes) : ℝ :=
+  haveI : NeZero (p : ℕ) := ⟨p.2.ne_zero⟩
+  haveI : NeZero (4 * (p : ℕ)) := ⟨mul_ne_zero four_ne_zero p.2.ne_zero⟩
+  2 / ((p : ℝ) - 1) * ∑ χ ∈ Finset.univ.filter (fun χ : DirichletCharacter ℂ p => χ (-1) = -1),
+    ‖DirichletCharacter.LFunction χ 1 * ZMod.LFunction (psi k χ) 1‖ ^ 2
 
 end MixedMeanSquare

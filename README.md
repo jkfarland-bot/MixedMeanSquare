@@ -1,7 +1,7 @@
 # MixedMeanSquare
 
 Lean 4 / Mathlib formalization accompanying J. S. Farland, *A mixed mean square of L(1, χ): L(1, χ) against
-L(1, χ̄^k χ₋₄) over the odd characters modulo p* (preprint, Zenodo, 2026).
+L(1, χ̄^k χ₋₄) over the odd characters modulo p* (preprint, 2026).
 
 The note proves that for every `k ≥ 1`, over the odd characters `χ` modulo a prime `p`,
 
@@ -10,10 +10,14 @@ The note proves that for every `k ≥ 1`, over the odd characters `χ` modulo a 
 C_k = (π⁴/48) R_k,   R_k = L(k+1, χ₋₄)² / ((1 - 2^{-2k-2}) ζ(2k+2)),
 ```
 
-with `0 < R_k < 1` and `R_k → 1`. This repository formalizes the finite and algebraic parts. The analytic steps
-(Pólya–Vinogradov truncation, fourth-moment bounds, Hölder) are in the note.
+with `0 < R_k < 1` and `R_k → 1`. This repository formalizes the limit `M_k(p) → C_k` (not the rate), with Mathlib's
+L-functions, together with the local factors and constants.
 
 ## What is formalized
+
+- `tendsto_mixedMean`: for every `k ≥ 1`, `mixedMean k p → C_k` as `p → ∞` over the primes, where
+  `mixedMean k p = (2/(p-1)) ∑_{χ odd} |L(1, χ) L(1, ψ_χ)|²`, `L(1, χ) = DirichletCharacter.LFunction χ 1` and
+  `L(1, ψ_χ) = ZMod.LFunction (psi k χ) 1` for the function `ψ_χ = χ̄^k χ₋₄` on `ZMod (4p)`.
 
 - `local_hasSum`: for `|x| < 1` and `ε = ±1`, the sum of `ε^{c+d} x^{a+b+c+d}` over the solutions of `a + k d = b + k c` is
   `(1 - x²)⁻² (1 + ε x^{k+1})/(1 - ε x^{k+1})` (the local factor of the random model at an odd prime).
@@ -32,8 +36,20 @@ Lean's comparator checks the statements against the proofs, which are replayed i
 [FixedOrderFactor-lean](https://github.com/jkfarland-bot/FixedOrderFactor-lean) (`v1.2.2`) for `ζ^{(N)}(s)` and its Euler
 product.
 
-Not formalized: the analytic part of the main theorem, the coprime-pair form of `R_k`, the integral over the circle (the
-local factor is stated as the sum over the surviving terms), and the rational values of `R_k` for even `k ≠ 2`.
+The proof of the limit (files `Tail`, `Model`, `Moments`, `Finite`, `Main`) follows Section 3 of the note:
+
+- `norm_LFunction_one_sub_le`: for `Φ` on `ZMod N` with `‖Φ‖ ≤ 1` and `∑ Φ = 0`,
+  `‖L(1, Φ) - ∑_{n ≤ M} Φ(n)/n‖ ≤ N/(M+1)` (summation by parts, then `σ → 1⁺`).
+- `sum_norm_sq_le`, `powCount_le`: second moments over the characters modulo `p`, and the counting bound
+  `∑_{Y < n, n' ≤ X, n^k ≡ n'^k} 1/(n n') ≤ k H_X (1/(Y+1) + H_X/p)`.
+- `finite_model`: for `2Y^{k+1} < p`, the average of `|P_Y(χ)|² |P_Y(ψ_χ)|²` over the odd characters is exactly `D_k(Y)`.
+- `hasSum_coprime`, `hasSum_dTerm`, `tendsto_Dk`: the coprime-pair sum
+  `∑_{(u,v)=1} χ₋₄(u) χ₋₄(v) (uv)^{-s} = L(s, χ₋₄)² / ζ_odd(2s)`, and `D_k(Y) → C_k`.
+- `mean_bound`: for a prime `p ≥ 5` and `2Y^{k+1} < p`, with `X = p²`, `Λ = H_X + 1`, `U = 1/(Y+1) + H_X/p`,
+  `|M_k(p) - D_k(Y)| ≤ 4Λ³ (2 √(kΛU) + 5p/(X+1))`.
+
+Not formalized: the rate `O(p^{-1/(2k+2)+ε})` of the main theorem, the integral over the circle (the local factor is
+stated as the sum over the surviving terms), and the rational values of `R_k` for even `k ≠ 2`.
 
 ## Build
 

@@ -2,14 +2,19 @@
 version: "v0.4"
 
 project:
-  name: "MixedMeanSquare: local factors and constants of a mixed mean square of L(1, chi)"
+  name: "MixedMeanSquare: a mixed mean square of L(1, chi) and its limit"
   description: >-
     The companion note proves that the mean of |L(1, chi) L(1, conj(chi)^k chi_{-4})|^2 over the odd characters chi
     modulo a prime p tends to C_k = (pi^4/48) R_k, R_k = L(k+1, chi_{-4})^2 / ((1 - 2^{-2k-2}) zeta(2k+2)). The
-    development formalizes the finite and algebraic parts: the local factor at an odd prime as a sum over the solutions of
-    a + k d = b + k c; the Euler products of L(s, chi_{-4}) and of the local factors; C_k = (pi^4/48) R_k; 0 < R_k < 1
-    and R_k -> 1; the values L(3, chi_{-4}) = pi^3/32, R_2 = 15/16, C_2 = 5 pi^4/256; and orthogonality over the odd
-    Dirichlet characters modulo p, which makes the finite model exact for short Dirichlet polynomials.
+    development formalizes this limit (tendsto_mixedMean), with L(1, chi) and L(1, conj(chi)^k chi_{-4}) taken as
+    Mathlib's analytic continuations at s = 1, over the primes p tending to infinity. Its proof uses partial summation
+    (the value at s = 1 as a limit of partial sums, with an explicit error), second moments over the characters with a
+    counting bound, the exact finite model for short Dirichlet polynomials, and the convergence of the finite model to
+    C_k through the parametrization of n1 n4^k = n2 n3^k by coprime pairs; it proves an explicit error bound at every
+    prime p >= 5. It also formalizes the local factor at an odd prime as a sum over the solutions of a + k d = b + k c;
+    the Euler products of L(s, chi_{-4}) and of the local factors; C_k = (pi^4/48) R_k; 0 < R_k < 1 and R_k -> 1; the
+    values L(3, chi_{-4}) = pi^3/32, R_2 = 15/16, C_2 = 5 pi^4/256; and orthogonality over the odd Dirichlet characters
+    modulo p.
   authors:
     - "Joseph S. Farland"
   license: "Apache-2.0"
@@ -28,9 +33,10 @@ sources:
     location: "Preprint, Zenodo, 2026"
     relationship: "formalizes"
     note: >-
-      The companion note. Formalized: Proposition 2.1 (series form), Proposition 2.2, Theorem 1.2(2), Theorem 1.2(3) for
-      k = 2, and the orthogonality in Lemma 3.1. Not formalized: the analytic Lemmas 3.2 and 3.3 and the proof of Theorem
-      1.1, the coprime-pair form of R_k, the circle integral, and the values for even k other than 2.
+      The companion note. Formalized: Theorem 1.1 in its limit form, Proposition 2.1 (series form), Proposition 2.2,
+      Theorem 1.2(1) and (2), Theorem 1.2(3) for k = 2, Lemma 3.1, the convergence in Lemma 3.2, Lemmas 3.3 and 3.4, and
+      the inequality (1) at every prime p >= 5. Not formalized: the rate in Theorem 1.1, the tail estimate in Lemma 3.2,
+      the circle integral, and the values for even k other than 2.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
   - title: "FixedOrderFactor-lean: a Lean 4 formalization of the order-r correction factor for mean squares of L(1, chi)"
@@ -45,9 +51,11 @@ sources:
 
 status:
   scope: >-
-    Formalized: the local factor as a sum over the surviving terms; the Euler products; C_k = (pi^4/48) R_k; the bounds
-    and the limit of R_k; the constants for k = 2; orthogonality over the odd characters. Not formalized: the analytic
-    proof of the main theorem (Polya-Vinogradov truncation, fourth moments, Hoelder), which is in the note.
+    Formalized: the limit M_k(p) -> C_k over the primes, for every k >= 1, with Mathlib's L-functions; the explicit error
+    bound at each prime p >= 5 and every Y with 2 Y^(k+1) < p (in the development, not restated in Challenge.lean); the
+    local factor as a sum over the surviving terms; the Euler products; C_k = (pi^4/48) R_k; the coprime-pair sum for
+    R_k; the bounds and the limit of R_k; the constants for k = 2; orthogonality over the odd characters. Not
+    formalized: the rate O(p^(-1/(2k+2)+eps)) of the main theorem, which is in the note.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -61,14 +69,15 @@ automation:
         AI-assisted: the Lean code was drafted and repaired by Claude against the note's statements and proofs,
         compiled locally with lake, and checked with Palomar's lake comparator script.
       cost:
-        wall_time: "about two hours"
+        wall_time: "about two hours for v1.0; about six hours for the limit"
         spend_usd: "subscription-based"
         hardware: "API-only plus a cloud container"
       prompting_notes: "The model was asked to formalize the note's statements without sorry or native_decide."
   spend_usd: "subscription-based"
   notes: >-
-    The author chose the scope: the local factor, the Euler product, the shape of R_k, the constants for k = 2 and the
-    orthogonality on odd characters, with the analytic limit on paper.
+    The author chose the scope: the limit of the main theorem (not the rate), the local factor, the Euler product, the
+    shape of R_k, the constants for k = 2 and the orthogonality on odd characters. The proof of the limit follows the
+    note's Section 3, which was rewritten so that it needs only partial summation and second moments.
 
 fidelity:
   divergences: >-
@@ -76,7 +85,11 @@ fidelity:
     s >= 2, zeta_odd(s) being FixedOrderFactor.zetaN {2} s. The local factor is stated as the sum of eps^(c+d) x^(a+b+c+d)
     over the solutions of a + k d = b + k c, which is the constant term of the product of the two geometric expansions; the
     identification with the integral over the circle is in the note. The odd primes are the subtype of Nat.Primes outside
-    {2}. The characters of the orthogonality statements are DirichletCharacter C p.
+    {2}. The characters of the orthogonality statements are DirichletCharacter C p. In tendsto_mixedMean, mixedMean k p
+    is (2/(p-1)) times the sum over the odd characters chi modulo p of |L(1, chi) L(1, psi_chi)|^2, with L(1, chi) =
+    DirichletCharacter.LFunction chi 1 and L(1, psi_chi) = ZMod.LFunction (psi k chi) 1, where psi k chi is the function
+    x -> conj(chi(x mod p))^k chi_{-4}(x mod 4) on ZMod (4p); both are Mathlib's analytic continuations, regular at
+    s = 1 here. The limit is along Filter.comap (Nat.Primes -> N) atTop, that is, as p -> infinity over the primes.
 
 review:
   status: "self-assessed"
@@ -91,6 +104,10 @@ review:
 alignment:
   namespace: "MixedMeanSquare"
   statements:
+    - source: "Theorem 1.1 (the limit)"
+      lean: "MixedMeanSquare.tendsto_mixedMean"
+      module: "Challenge"
+      status: "proved"
     - source: "Proposition 2.1 (series form)"
       lean: "MixedMeanSquare.local_hasSum"
       module: "Challenge"

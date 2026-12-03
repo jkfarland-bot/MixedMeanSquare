@@ -14,7 +14,8 @@
     "MixedMeanSquare.mixedFactor_two",
     "MixedMeanSquare.Ck_two",
     "MixedMeanSquare.sum_odd_char",
-    "MixedMeanSquare.sum_odd_char_small"
+    "MixedMeanSquare.sum_odd_char_small",
+    "MixedMeanSquare.tendsto_mixedMean"
   ],
   "definition_names": [],
   "permitted_axioms": [
