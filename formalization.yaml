@@ -34,8 +34,9 @@ sources:
     relationship: "formalizes"
     note: >-
       The companion note. Formalized: Theorem 1.1 in its limit form, Proposition 2.1 (series form), Proposition 2.2,
-      Theorem 1.2(1) and (2), Theorem 1.2(3) for k = 2, Lemma 3.1, the convergence in Lemma 3.2, Lemmas 3.3 and 3.4, and
-      the inequality (1) at every prime p >= 5. Not formalized: the rate in Theorem 1.1, the tail estimate in Lemma 3.2,
+      Theorem 1.2(1) (the coprime-pair sum, and the Euler product in the form zeta_odd(2)^2 R_k of Proposition 2.2),
+      Theorem 1.2(2), Theorem 1.2(3) for k = 2, Lemma 3.1, the convergence in Lemma 3.2, Lemmas 3.3 and 3.4, and the
+      inequality (1) at every prime p >= 5; each has a statement in Challenge.lean. Not formalized: the rate in Theorem 1.1, the tail estimate in Lemma 3.2,
       the circle integral, and the values for even k other than 2.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
@@ -51,7 +52,8 @@ related_formalizations:
 status:
   scope: >-
     Formalized: the limit M_k(p) -> C_k over the primes, for every k >= 1, with Mathlib's L-functions; the explicit error
-    bound at each prime p >= 5 and every Y with 2 Y^(k+1) < p (in the development, not restated in Challenge.lean); the
+    bound at each prime p >= 5 and every Y with 2 Y^(k+1) < p; the convergence of the finite model D_k(Y) -> C_k and its
+    exactness; the value at s = 1 as a limit of partial sums; the second-moment and counting bounds; the
     local factor as a sum over the surviving terms; the Euler products; C_k = (pi^4/48) R_k; the coprime-pair sum for
     R_k; the bounds and the limit of R_k; the constants for k = 2; orthogonality over the odd characters. Not
     formalized: the rate O(p^(-1/(2k+2)+eps)) of the main theorem, which is in the note.
@@ -98,7 +100,11 @@ review:
     The definitions in Challenge.lean are copied verbatim from the development and compared by Comparator, bodies
     included. Section 4 of the note lists the statement that each theorem of Challenge.lean formalizes. The script in
     numerics/ checks the mean value at four primes; it is not part of the formal verification. No external referee has
-    reviewed the note or the formalization.
+    reviewed the note or the formalization. On 3 December 2026 every theorem and definition of Challenge.lean was
+    compared with the note by an independent reviewer, a separate instance of Claude Sonnet (Anthropic) with no part in
+    writing the development; its report is review/challenge_review_2026-12-03.md. It approved the statements with notes;
+    it found that Theorem 1.2(1), Lemmas 3.1 to 3.4 and inequality (1) were proved but not restated in Challenge.lean,
+    and they were added.
 
 alignment:
   namespace: "MixedMeanSquare"
@@ -157,5 +163,37 @@ alignment:
       status: "proved"
     - source: "Lemma 3.1: small arguments"
       lean: "MixedMeanSquare.sum_odd_char_small"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 1.2(1): the coprime-pair sum"
+      lean: "MixedMeanSquare.hasSum_coprime"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 3.1: the finite model is exact"
+      lean: "MixedMeanSquare.finite_model"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 3.2: absolute convergence of D_k to C_k"
+      lean: "MixedMeanSquare.hasSum_dTerm"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 3.2: D_k(Y) -> C_k"
+      lean: "MixedMeanSquare.tendsto_Dk"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 3.3"
+      lean: "MixedMeanSquare.norm_LFunction_one_sub_le"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 3.4: second moments"
+      lean: "MixedMeanSquare.sum_norm_sq_le"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 3.4: the counting bound"
+      lean: "MixedMeanSquare.powCount_le"
+      module: "Challenge"
+      status: "proved"
+    - source: "Inequality (1)"
+      lean: "MixedMeanSquare.mean_bound"
       module: "Challenge"
       status: "proved"
