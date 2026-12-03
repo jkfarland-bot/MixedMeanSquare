@@ -1,0 +1,24 @@
+name = "MixedMeanSquare"
+version = "0.1.0"
+defaultTargets = ["MixedMeanSquare", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+[[require]]
+name = "FixedOrderFactor"
+git = "https://github.com/jkfarland-bot/FixedOrderFactor-lean"
+rev = "v1.2.2"
+
+[[lean_lib]]
+name = "MixedMeanSquare"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

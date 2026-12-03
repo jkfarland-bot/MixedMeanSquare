@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MixedMeanSquare.local_hasSum",
+    "MixedMeanSquare.hasProd_Lchi4",
+    "MixedMeanSquare.hasProd_localFactor",
+    "MixedMeanSquare.mixedFactor_pos",
+    "MixedMeanSquare.mixedFactor_lt_one",
+    "MixedMeanSquare.tendsto_mixedFactor",
+    "MixedMeanSquare.Lchi4_three",
+    "MixedMeanSquare.zetaOdd_two",
+    "MixedMeanSquare.Ck_eq",
+    "MixedMeanSquare.mixedFactor_two",
+    "MixedMeanSquare.Ck_two",
+    "MixedMeanSquare.sum_odd_char",
+    "MixedMeanSquare.sum_odd_char_small"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

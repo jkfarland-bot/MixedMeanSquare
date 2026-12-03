@@ -1,0 +1,40 @@
+{
+  "title": "MixedMeanSquare: a Lean 4 formalization of the local factors and constants of a mixed mean square of L(1, χ)",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Farland, Joseph S.",
+      "orcid": "0009-0007-6809-804X"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.23489277",
+      "relation": "requires",
+      "scheme": "doi",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "arXiv:2405.17981",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://github.com/jkfarland-bot/MixedMeanSquare",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "Dirichlet L-functions",
+    "mean values",
+    "Euler products",
+    "formal verification"
+  ],
+  "description": "Lean 4 / Mathlib formalization accompanying the note 'A mixed mean square of L(1, chi): L(1, chi) against L(1, conj(chi)^k chi_{-4}) over the odd characters modulo p'. The note proves that the mean of |L(1, chi) L(1, conj(chi)^k chi_{-4})|^2 over the odd characters modulo a prime p tends to C_k = (pi^4/48) R_k with R_k = L(k+1, chi_{-4})^2 / ((1 - 2^{-2k-2}) zeta(2k+2)), with an error O(p^{-1/(2k+2)+eps}). The formalization proves the local factor of the random model at an odd prime as the sum over the surviving terms, (1 - x^2)^{-2} (1 + eps x^{k+1})/(1 - eps x^{k+1}); the Euler product of these local factors and of L(s, chi_{-4}); C_k = (pi^4/48) R_k; 0 < R_k < 1 and R_k -> 1; L(3, chi_{-4}) = pi^3/32, R_2 = 15/16 and C_2 = 5 pi^4/256; and the orthogonality relation over the odd Dirichlet characters that makes the finite random model exact. Statements are checked against the proofs by Lean's comparator and replayed in the Lean, nanoda and con-ron kernels. No sorry, no native_decide; standard axioms only. The analytic steps of the main theorem are proved in the note and are not formalized.",
+  "notes": "AI assistance: the Lean code and the Python script in the folder numerics were drafted and repaired by Claude (Anthropic), an AI model, and compiled locally with lake. Every proof is checked by the Lean kernel, and Lean's comparator checks the statements against the proofs. The author, Joseph S. Farland, chose the scope, directed the work, and is responsible for the contents. No external human reviewer has checked the formalization."
+}
