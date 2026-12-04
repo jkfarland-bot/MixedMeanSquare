@@ -30,7 +30,7 @@ sources:
     authors:
       - "Joseph S. Farland"
     type: "article"
-    location: "Preprint, Zenodo, 2026"
+    location: "Preprint, Zenodo, 2026; doi:10.5281/zenodo.24805000"
     relationship: "formalizes"
     note: >-
       The companion note. Formalized: Theorem 1.1 in its limit form, Proposition 2.1 (series form), Proposition 2.2,

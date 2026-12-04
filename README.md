@@ -1,7 +1,11 @@
 # MixedMeanSquare
 
 Lean 4 / Mathlib formalization accompanying J. S. Farland, *A mixed mean square of L(1, χ): L(1, χ) against
-L(1, χ̄^k χ₋₄) over the odd characters modulo p* (preprint, 2026).
+L(1, χ̄^k χ₋₄) over the odd characters modulo p* (preprint, Zenodo, 2026,
+[doi:10.5281/zenodo.24805000](https://doi.org/10.5281/zenodo.24805000)).
+
+Software DOI (all versions): [10.5281/zenodo.24802463](https://doi.org/10.5281/zenodo.24802463); v1.0.0:
+[10.5281/zenodo.24802464](https://doi.org/10.5281/zenodo.24802464).
 
 The note proves that for every `k ≥ 1`, over the odd characters `χ` modulo a prime `p`,
 
