@@ -11,10 +11,10 @@ project:
     (the value at s = 1 as a limit of partial sums, with an explicit error), second moments over the characters with a
     counting bound, the exact finite model for short Dirichlet polynomials, and the convergence of the finite model to
     C_k through the parametrization of n1 n4^k = n2 n3^k by coprime pairs; it proves an explicit error bound at every
-    prime p >= 5. It also formalizes the local factor at an odd prime as a sum over the solutions of a + k d = b + k c;
-    the Euler products of L(s, chi_{-4}) and of the local factors; C_k = (pi^4/48) R_k; 0 < R_k < 1 and R_k -> 1; the
-    values L(3, chi_{-4}) = pi^3/32, R_2 = 15/16, C_2 = 5 pi^4/256; and orthogonality over the odd Dirichlet characters
-    modulo p.
+    prime p >= 5 for every k >= 1. It also formalizes the local factor at an odd prime as a sum over the solutions of a
+    + k d = b + k c; the Euler products of L(s, chi_{-4}) for integers s >= 2 and of the local factors; C_k = (pi^4/48)
+    R_k; 0 < R_k < 1 and R_k -> 1; the values L(3, chi_{-4}) = pi^3/32, R_2 = 15/16, C_2 = 5 pi^4/256; and orthogonality
+    over the odd Dirichlet characters modulo p.
   authors:
     - "Joseph S. Farland"
   license: "Apache-2.0"
