@@ -35,7 +35,7 @@ L-functions, together with the local factors and constants.
   that for `1 ≤ a` and `2a, 2b < p` the average of `χ(a)⁻¹ χ(b)` over the odd characters is `[a = b]` (this makes the
   finite random model exact in the proof).
 
-`MixedMeanSquare/Challenge.lean` restates the definitions and the statements; `Solution.lean` imports the proofs in `MixedMeanSquare/`.
+`MixedMeanSquare/Challenge.lean` restates the definitions and the statements; `MixedMeanSquare/Solution.lean` imports the proofs in `MixedMeanSquare/`.
 Lean's comparator checks the statements against the proofs, which are replayed in the Lean, nanoda and con-ron kernels
 (`scripts/verify-comparator.sh`). No `sorry`, no `native_decide`; standard axioms only. The development builds on
 [FixedOrderFactor-lean](https://github.com/jkfarland-bot/FixedOrderFactor-lean) (`v1.2.2`) for `ζ^{(N)}(s)` and its Euler

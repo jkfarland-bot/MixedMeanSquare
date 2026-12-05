@@ -21,4 +21,4 @@ roots = ["MixedMeanSquare.Challenge"]
 
 [[lean_lib]]
 name = "Solution"
-roots = ["Solution"]
+roots = ["MixedMeanSquare.Solution"]

@@ -1,6 +1,6 @@
 {
   "challenge_module": "MixedMeanSquare.Challenge",
-  "solution_module": "Solution",
+  "solution_module": "MixedMeanSquare.Solution",
   "theorem_names": [
     "MixedMeanSquare.local_hasSum",
     "MixedMeanSquare.hasProd_Lchi4",
