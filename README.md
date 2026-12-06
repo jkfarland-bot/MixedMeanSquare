@@ -27,8 +27,9 @@ L-functions, together with the local factors and constants.
   `(1 - x²)⁻² (1 + ε x^{k+1})/(1 - ε x^{k+1})` (the local factor of the random model at an odd prime).
 - `hasProd_Lchi4`, `hasProd_localFactor`: the Euler product of `L(s, χ₋₄)` over the odd primes for integers `s ≥ 2`, and
   `∏_{ℓ odd} localFactor k (1/ℓ) χ₋₄(ℓ) = ζ_odd(2)² R_k` for `k ≥ 1`.
-- `zetaOdd_two`, `Ck_eq`: `ζ_odd(2) = π²/8`, so the constant `C_k`, defined as `(4/3) ζ_odd(2)² R_k`, equals
-  `(π⁴/48) R_k`.
+- `zetaOdd_two`, `Ck_eq`: `ζ_odd(2) = π²/8`, so for `k ≥ 1` the constant `C_k`, defined as `(4/3) ζ_odd(2)² R_k`,
+  equals `(π⁴/48) R_k`. `L(s, χ₋₄)` is formalized as an unconditional sum, which is the Dirichlet value only for
+  `s ≥ 2`; at `s = 1` it is `0`, not `π/4`, so `R_k` and `C_k` are meant, and used, only for `k ≥ 1`.
 - `mixedFactor_pos`, `mixedFactor_lt_one`, `tendsto_mixedFactor`: `0 < R_k < 1` for `k ≥ 1`, and `R_k → 1`.
 - `Lchi4_three`, `mixedFactor_two`, `Ck_two`: `L(3, χ₋₄) = π³/32`, `R_2 = 15/16`, `C_2 = 5π⁴/256`.
 - `sum_odd_char`, `sum_odd_char_small`: orthogonality over the odd Dirichlet characters modulo `p`, and its consequence

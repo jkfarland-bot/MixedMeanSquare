@@ -42,16 +42,19 @@ namespace MixedMeanSquare
 /-- `χ₋₄(n)`. -/
 def chi4 (n : ℕ) : ℝ := if n % 2 = 0 then 0 else if n % 4 = 1 then 1 else -1
 
-/-- `L(s, χ₋₄)`. -/
+/-- `L(s, χ₋₄) = ∑ χ₋₄(n) n⁻ˢ`, as an unconditional sum. It is the Dirichlet value only for `s ≥ 2`, where the series
+converges absolutely, and every result here uses it only there. At `s = 1` the series converges only conditionally, so
+the unconditional sum `∑'` is `0`, not `π/4`. -/
 def Lchi4 (s : ℕ) : ℝ := ∑' n : ℕ, chi4 n / (n : ℝ) ^ s
 
-/-- `ζ(s)(1 - 2⁻ˢ) = ∑_{n odd} n⁻ˢ`. -/
+/-- `ζ(s)(1 - 2⁻ˢ) = ∑_{n odd} n⁻ˢ`, for `s ≥ 2`. -/
 def zetaOdd (s : ℕ) : ℝ := FixedOrderFactor.zetaN {FixedOrderFactor.two} s
 
-/-- `L(k+1, χ₋₄)² / ((1 - 2^{-2k-2}) ζ(2k+2))`. -/
+/-- `R_k = L(k+1, χ₋₄)² / ((1 - 2^{-2k-2}) ζ(2k+2))`, for `k ≥ 1`. At `k = 0` the formal value is `0`, because
+`Lchi4 1 = 0`, while the quotient with `L(1, χ₋₄) = π/4` would be `1/2`; no result here concerns `k = 0`. -/
 def mixedFactor (k : ℕ) : ℝ := Lchi4 (k + 1) ^ 2 / zetaOdd (2 * k + 2)
 
-/-- The limiting mixed mean square `(4/3) (π²/8)² mixedFactor k`. -/
+/-- The limiting mixed mean square `C_k = (4/3) (π²/8)² mixedFactor k`, for `k ≥ 1`. -/
 def Ck (k : ℕ) : ℝ := 4 / 3 * zetaOdd 2 ^ 2 * mixedFactor k
 
 /-- `(1 - x²)⁻² (1 + ε x^{k+1})/(1 - ε x^{k+1})`. -/
@@ -109,7 +112,7 @@ theorem Lchi4_three : Lchi4 3 = π ^ 3 / 32 := by
 theorem zetaOdd_two : zetaOdd 2 = π ^ 2 / 8 := by
   sorry
 
-theorem Ck_eq (k : ℕ) : Ck k = π ^ 4 / 48 * mixedFactor k := by
+theorem Ck_eq {k : ℕ} (_hk : 1 ≤ k) : Ck k = π ^ 4 / 48 * mixedFactor k := by
   sorry
 
 theorem mixedFactor_two : mixedFactor 2 = 15 / 16 := by

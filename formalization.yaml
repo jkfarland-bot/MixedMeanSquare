@@ -13,8 +13,8 @@ project:
     C_k through the parametrization of n1 n4^k = n2 n3^k by coprime pairs; it proves an explicit error bound at every
     prime p >= 5 for every k >= 1. It also formalizes the local factor at an odd prime as a sum over the solutions of a
     + k d = b + k c; the Euler products of L(s, chi_{-4}) for integers s >= 2 and of the local factors; C_k = (pi^4/48)
-    R_k; 0 < R_k < 1 and R_k -> 1; the values L(3, chi_{-4}) = pi^3/32, R_2 = 15/16, C_2 = 5 pi^4/256; and orthogonality
-    over the odd Dirichlet characters modulo p.
+    R_k for k >= 1; 0 < R_k < 1 and R_k -> 1; the values L(3, chi_{-4}) = pi^3/32, R_2 = 15/16, C_2 = 5 pi^4/256; and
+    orthogonality over the odd Dirichlet characters modulo p.
   authors:
     - "Joseph S. Farland"
   license: "Apache-2.0"
@@ -51,11 +51,11 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalized: the limit M_k(p) -> C_k over the primes, for every k >= 1, with Mathlib's L-functions; the explicit error
-    bound at each prime p >= 5 and every Y with 2 Y^(k+1) < p; the convergence of the finite model D_k(Y) -> C_k and its
-    exactness; the value at s = 1 as a limit of partial sums; the second-moment and counting bounds; the
-    local factor as a sum over the surviving terms; the Euler products; C_k = (pi^4/48) R_k; the coprime-pair sum for
-    R_k; the bounds and the limit of R_k; the constants for k = 2; orthogonality over the odd characters. Not
+    Formalized: the limit M_k(p) -> C_k over the primes, for every k >= 1, with Mathlib's L-functions; the explicit
+    error bound at each prime p >= 5 and every Y with 2 Y^(k+1) < p; the convergence of the finite model D_k(Y) -> C_k
+    and its exactness; the value at s = 1 as a limit of partial sums; the second-moment and counting bounds; the local
+    factor as a sum over the surviving terms; the Euler products; C_k = (pi^4/48) R_k for k >= 1; the coprime-pair sum
+    for R_k; the bounds and the limit of R_k; the constants for k = 2; orthogonality over the odd characters. Not
     formalized: the rate O(p^(-1/(2k+2)+eps)) of the main theorem, which is in the note.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -83,7 +83,11 @@ automation:
 fidelity:
   divergences: >-
     chi_{-4} is the explicit function of n mod 4 (chi4). L(s, chi_{-4}) and zeta_odd(s) are series at natural numbers
-    s >= 2, zeta_odd(s) being FixedOrderFactor.zetaN {2} s. The local factor is stated as the sum of eps^(c+d) x^(a+b+c+d)
+    s >= 2, zeta_odd(s) being FixedOrderFactor.zetaN {2} s. Lchi4 is an unconditional sum (tsum), which agrees with the
+    Dirichlet value only for s >= 2: at s = 1 the series converges only conditionally and Lchi4 1 = 0, not pi/4. So
+    mixedFactor k (R_k) and Ck k (C_k) agree with the note only for k >= 1, and every statement about them assumes
+    k >= 1 or takes k = 2, except tendsto_mixedFactor, a limit as k -> infinity. The local factor is stated as the sum of
+    eps^(c+d) x^(a+b+c+d)
     over the solutions of a + k d = b + k c, which is the constant term of the product of the two geometric expansions; the
     identification with the integral over the circle is in the note. The odd primes are the subtype of Nat.Primes outside
     {2}. The characters of the orthogonality statements are DirichletCharacter C p. In tendsto_mixedMean, mixedMean k p
@@ -131,7 +135,7 @@ alignment:
       lean: "MixedMeanSquare.zetaOdd_two"
       module: "MixedMeanSquare.Challenge"
       status: "proved"
-    - source: "Proposition 2.2: C_k = (pi^4/48) R_k"
+    - source: "Proposition 2.2: C_k = (pi^4/48) R_k, for k >= 1"
       lean: "MixedMeanSquare.Ck_eq"
       module: "MixedMeanSquare.Challenge"
       status: "proved"

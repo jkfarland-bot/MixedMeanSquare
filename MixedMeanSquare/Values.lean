@@ -50,8 +50,8 @@ theorem zetaOdd_two : zetaOdd 2 = π ^ 2 / 8 := by
 lemma zetaOdd_six : zetaOdd 6 = π ^ 6 / 960 := by
   rw [zetaOdd_eq (by norm_num), zetaN_empty_six]; ring
 
-/-- `C_k = (π⁴/48) mixedFactor k`. -/
-theorem Ck_eq (k : ℕ) : Ck k = π ^ 4 / 48 * mixedFactor k := by
+/-- `C_k = (π⁴/48) mixedFactor k` for `k ≥ 1`. -/
+theorem Ck_eq {k : ℕ} (_hk : 1 ≤ k) : Ck k = π ^ 4 / 48 * mixedFactor k := by
   unfold Ck; rw [zetaOdd_two]; ring
 
 /-- `mixedFactor 2 = 15/16`. -/
@@ -63,6 +63,6 @@ theorem mixedFactor_two : mixedFactor 2 = 15 / 16 := by
 
 /-- `C_2 = 5π⁴/256`. -/
 theorem Ck_two : Ck 2 = 5 * π ^ 4 / 256 := by
-  rw [Ck_eq, mixedFactor_two]; ring
+  rw [Ck_eq (by norm_num), mixedFactor_two]; ring
 
 end MixedMeanSquare

@@ -289,7 +289,7 @@ theorem hasSum_dTerm {k : ℕ} (hk : 1 ≤ k) : HasSum (dTerm k) (Ck k) := by
     (Equiv.ofBijective _ (tupMap_bijective k)).hasSum_iff.1 h2
   have h4 := (hasSum_subtype_iff_of_support_subset (dTerm_support k)).1 h3
   convert h4 using 1
-  rw [Ck_eq, zetaOdd_two, mixedFactor, show 2 * (k + 1) = 2 * k + 2 by ring]
+  rw [Ck_eq hk, zetaOdd_two, mixedFactor, show 2 * (k + 1) = 2 * k + 2 by ring]
   ring
 
 lemma dTerm_eq_zero_of {k : ℕ} {v : ℕ × ℕ × ℕ × ℕ}
