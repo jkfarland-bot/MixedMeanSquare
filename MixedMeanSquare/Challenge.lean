@@ -8,11 +8,12 @@ public import Mathlib
 # A mixed mean square of `L(1, χ)` (statements)
 
 This file is the statement surface for Lean's comparator. It restates the definitions of `MixedMeanSquare/Defs.lean` and
-states each result with `sorry`; `MixedMeanSquare/Solution.lean` proves every statement with the same name and type, using the development
-in `MixedMeanSquare/`. The definitions `PrimeTo`, `zetaN` (the zeta function with finitely many Euler factors removed)
-and `two` of the dependency FixedOrderFactor are restated verbatim in its namespace, so that this file imports only
-Mathlib; Comparator checks them against FixedOrderFactor's own definitions, bodies included. The L-values in `mixedMean` are Mathlib's: `DirichletCharacter.LFunction` and `ZMod.LFunction`,
-the analytic continuations, evaluated at `s = 1`.
+states each result with `sorry`; `MixedMeanSquare/Solution.lean` proves every statement with the same name and type,
+using the development in `MixedMeanSquare/`. The definitions `PrimeTo`, `zetaN` (the zeta function with finitely many
+Euler factors removed) and `two` of the dependency FixedOrderFactor are restated verbatim in its namespace, so that this
+file imports only Mathlib; Comparator compares them with FixedOrderFactor's own definitions through the theorems listed
+in comparator.json whose statements use them. The L-values in `mixedMean` are Mathlib's: `DirichletCharacter.LFunction`
+and `ZMod.LFunction`, the analytic continuations, evaluated at `s = 1`.
 -/
 
 open Real

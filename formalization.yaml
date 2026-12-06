@@ -97,14 +97,16 @@ review:
   reviewers:
     - "Joseph S. Farland"
   notes: >-
-    The definitions in Challenge.lean are copied verbatim from the development and compared by Comparator, bodies
-    included. Section 4 of the note lists the statement that each theorem of Challenge.lean formalizes. The script in
-    numerics/ checks the mean value at four primes; it is not part of the formal verification. No external referee has
-    reviewed the note or the formalization. On 3 December 2026 every theorem and definition of Challenge.lean was
-    compared with the note by an independent reviewer, a separate instance of Claude Sonnet (Anthropic) with no part in
-    writing the development; its report is review/challenge_review_2026-12-03.md. It approved the statements with notes;
-    it found that Theorem 1.2(1), Lemmas 3.1 to 3.4 and inequality (1) were proved but not restated in Challenge.lean,
-    and they were added.
+    The definitions in Challenge.lean are copied verbatim from the development. Comparator checks the 22 theorems listed
+    in comparator.json: the statement of each, together with the definitions it uses, must agree with the development,
+    bodies included. A copied definition is thus compared only through the selected theorems whose statements use it;
+    comparator.json lists no definition targets, and no separate comparison of each copied body is recorded. Section 4
+    of the note lists the statement that each theorem of Challenge.lean formalizes. The script in numerics/ checks the
+    mean value at four primes; it is not part of the formal verification. No external referee has reviewed the note or
+    the formalization. On 3 December 2026 every theorem and definition of Challenge.lean was compared with the note by
+    an independent reviewer, a separate instance of Claude Sonnet (Anthropic) with no part in writing the development;
+    its report is review/challenge_review_2026-12-03.md. It approved the statements with notes; it found that Theorem
+    1.2(1), Lemmas 3.1 to 3.4 and inequality (1) were proved but not restated in Challenge.lean, and they were added.
 
 alignment:
   namespace: "MixedMeanSquare"
