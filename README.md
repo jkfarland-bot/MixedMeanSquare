@@ -5,7 +5,8 @@ L(1, χ̄^k χ₋₄) over the odd characters modulo p* (preprint, Zenodo, 2026,
 [doi:10.5281/zenodo.24805000](https://doi.org/10.5281/zenodo.24805000)).
 
 Software DOI (all versions): [10.5281/zenodo.24802463](https://doi.org/10.5281/zenodo.24802463); v1.0.0:
-[10.5281/zenodo.24802464](https://doi.org/10.5281/zenodo.24802464).
+[10.5281/zenodo.24802464](https://doi.org/10.5281/zenodo.24802464); v1.0.1:
+[10.5281/zenodo.24883769](https://doi.org/10.5281/zenodo.24883769).
 
 The note proves that for every `k ≥ 1`, over the odd characters `χ` modulo a prime `p`,
 
